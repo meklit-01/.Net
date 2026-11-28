@@ -108,3 +108,12 @@ foreach (var name in names)
 
 // 3. Kazanchis revenue
 Console.WriteLine(queries.GetKazanchisRevenue(orders));
+
+//Exersise 6
+DiscountService service2 = new();
+
+IDiscountPolicy percentage = new PercentageDiscount();
+IDiscountPolicy fixedDiscount = new FixedDiscount();
+
+Console.WriteLine(service2.Calculate(1000, percentage));
+Console.WriteLine(service2.Calculate(1000, fixedDiscount));
