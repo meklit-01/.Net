@@ -1,0 +1,6 @@
+@AddisEats.AuthExercise_HostAddress = http://localhost:5089
+
+GET {{AddisEats.AuthExercise_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
