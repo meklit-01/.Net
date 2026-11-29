@@ -15,63 +15,63 @@ MenuItem shiro = new(
     150m
 );
 
-OrderLine line1 = new(doroWot, 2);
-OrderLine line2 = new(shiro, 1);
 
-List<OrderLine> lines = new()
+
+// Menu items
+MenuItem doroWot2 = new(1, "Doro Wot", "Ethiopian", 450m);
+MenuItem shiro2 = new(2, "Shiro", "Ethiopian", 150m);
+MenuItem burger = new(3, "Burger", "Fast Food", 350m);
+MenuItem pizza = new(4, "Pizza", "Fast Food", 600m);
+
+// Order lines
+List<OrderLine> lines1 = new()
 {
-    line1,
-    line2
+    new OrderLine(doroWot2, 2),
+    new OrderLine(shiro2, 1)
 };
 
-Order order = new(
-    1,
-    "Abebe",
-    "Saris",
-    lines
-);
-
-Console.WriteLine($"Order ID: {order.Id}");
-Console.WriteLine($"Customer: {order.Customer}");
-Console.WriteLine($"Area: {order.Area}");
-
-Console.WriteLine("\nOrder Items:");
-
-foreach (OrderLine line in order.Lines)
+List<OrderLine> lines2 = new()
 {
-    Console.WriteLine(
-        $"{line.Item.Name} x {line.Quantity} = " +
-        $"{line.Item.Price * line.Quantity} ETB"
-    );
-}
+    new OrderLine(burger, 3),
+    new OrderLine(pizza, 1)
+};
 
-Console.WriteLine($"\nTotal: {order.Total} ETB");
+List<OrderLine> lines3 = new()
+{
+    new OrderLine(doroWot, 1),
+    new OrderLine(burger, 2)
+};
 
+// Orders
+Order order1 = new(1, "Abebe", "Saris", lines1);
+Order order2 = new(2, "Hana", "Bole", lines2);
+Order order3 = new(3, "Abel", "Saris", lines3);
+
+// Order book
 OrderBook orderBook = new();
 
-orderBook.AddOrder(order);
+orderBook.AddOrder(order1);
+orderBook.AddOrder(order2);
+orderBook.AddOrder(order3);
 
-Console.WriteLine("\nOrders in Saris:");
+// 1. Orders by area
+Console.WriteLine("ORDERS IN SARIS");
 
-var sarisOrders = orderBook.GetOrdersByArea("Saris");
-
-foreach (Order sarisOrder in sarisOrders)
+foreach (Order order in orderBook.GetOrdersByArea("Saris"))
 {
-    Console.WriteLine(
-        $"{sarisOrder.Customer} - {sarisOrder.Total} ETB"
-    );
+    Console.WriteLine($"{order.Customer}: {order.Total} ETB");
 }
-Console.WriteLine(
-    $"Total Revenue: {orderBook.GetTotalRevenue()} ETB"
-);
-Console.WriteLine(
-    $"Busiest Category: {orderBook.GetBusiestCategory()}"
-);
-Console.WriteLine("\nPage 1:");
 
-foreach (Order item in orderBook.GetPage(1))
+// 2. Total revenue
+Console.WriteLine($"\nTotal Revenue: {orderBook.GetTotalRevenue()} ETB");
+
+// 3. Busiest category
+Console.WriteLine($"Busiest Category: {orderBook.GetBusiestCategory()}");
+
+// 4. Pagination
+Console.WriteLine("\nPAGE 1");
+
+foreach (Order order in orderBook.GetPage(1))
 {
-    Console.WriteLine(
-        $"{item.Customer} - {item.Total} ETB"
-    );
+    Console.WriteLine($"{order.Customer}: {order.Total} ETB");
 }
