@@ -64,3 +64,6 @@ foreach (Order sarisOrder in sarisOrders)
 Console.WriteLine(
     $"Total Revenue: {orderBook.GetTotalRevenue()} ETB"
 );
+Console.WriteLine(
+    $"Busiest Category: {orderBook.GetBusiestCategory()}"
+);

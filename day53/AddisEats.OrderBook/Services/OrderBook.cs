@@ -21,4 +21,14 @@ public class OrderBook
     {
         return _orders.Sum(order => order.Total);
     }
+    public string? GetBusiestCategory()
+    {
+        return _orders
+            .SelectMany(order => order.Lines)
+            .GroupBy(line => line.Item.Category)
+            .OrderByDescending(group =>
+                group.Sum(line => line.Quantity))
+            .Select(group => group.Key)
+            .FirstOrDefault();
+    }
 }
