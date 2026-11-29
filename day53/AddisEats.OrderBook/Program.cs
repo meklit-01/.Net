@@ -67,3 +67,11 @@ Console.WriteLine(
 Console.WriteLine(
     $"Busiest Category: {orderBook.GetBusiestCategory()}"
 );
+Console.WriteLine("\nPage 1:");
+
+foreach (Order item in orderBook.GetPage(1))
+{
+    Console.WriteLine(
+        $"{item.Customer} - {item.Total} ETB"
+    );
+}

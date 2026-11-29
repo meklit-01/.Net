@@ -31,4 +31,17 @@ public class OrderBook
             .Select(group => group.Key)
             .FirstOrDefault();
     }
+
+    public IEnumerable<Order> GetPage(int pageNumber)
+    {
+        if (pageNumber <= 0)
+        {
+            throw new ArgumentException(
+                "Page number must be positive.");
+        }
+
+        return _orders
+            .Skip((pageNumber - 1) * 5)
+            .Take(5);
+    }
 }
