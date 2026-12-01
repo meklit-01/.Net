@@ -1,4 +1,4 @@
-
+using AddisEats.Api.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 // Register controllers
@@ -7,6 +7,7 @@ builder.Services.AddControllers();
 // Register Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddScoped<IClock, SystemClock>();
 
 var app = builder.Build();
 

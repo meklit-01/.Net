@@ -8,9 +8,11 @@ namespace AddisEats.Api.Controllers;
 public class HealthContoller : ControllerBase
 {
     private readonly IWebHostEnvironment _environment;
+    private readonly IClock _clock;
 
-    public HealthContoller(IWebHostEnvironment environment){
+    public HealthContoller(IWebHostEnvironment environment, IClock clock){
         _environment = environment;
+        _clock = _clock;
     }
     [HttpGet]
     public IActionResult GetHealth()
