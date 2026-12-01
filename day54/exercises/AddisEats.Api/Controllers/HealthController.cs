@@ -1,27 +1,31 @@
+
+using AddisEats.Api.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AddisEats.Api.Controllers;
 
-
 [ApiController]
 [Route("api/v1/[controller]")]
-public class HealthContoller : ControllerBase
+public class HealthController : ControllerBase
 {
-    private readonly IWebHostEnvironment _environment;
     private readonly IClock _clock;
+    private readonly IWebHostEnvironment _environment;
 
-    public HealthContoller(IWebHostEnvironment environment, IClock clock){
+    public HealthController(
+        IClock clock,
+        IWebHostEnvironment environment)
+    {
+        _clock = clock;
         _environment = environment;
-        _clock = _clock;
     }
+
     [HttpGet]
     public IActionResult GetHealth()
     {
         return Ok(new
         {
-            UtcTime =_clock.GetCurrentTime(),
+            UtcTime = _clock.GetCurrentTime(),
             Environment = _environment.EnvironmentName
         });
     }
-
 }
