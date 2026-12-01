@@ -19,7 +19,7 @@ public class HealthContoller : ControllerBase
     {
         return Ok(new
         {
-            UtcTime = DateTime.UtcNow,
+            UtcTime =_clock.GetCurrentTime(),
             Environment = _environment.EnvironmentName
         });
     }
