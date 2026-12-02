@@ -1,21 +1,26 @@
+
 using AddisEats.Api.Services;
 using AddisEats.Api.Configuration;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Register controllers
 builder.Services.AddControllers();
 
-// Register Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+// Dependency Injection
 builder.Services.AddScoped<IClock, SystemClock>();
+
+// Payment provider
 builder.Services.AddScoped<IPaymentProvider, CbeBirrProvider>();
+
+// Delivery configuration
 builder.Services.Configure<DeliveryOptions>(
     builder.Configuration.GetSection("Delivery"));
 
 var app = builder.Build();
 
-// Swagger configuration
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -25,7 +30,6 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthentication();
-
 app.UseAuthorization();
 
 app.MapControllers();
