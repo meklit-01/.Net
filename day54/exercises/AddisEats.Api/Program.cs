@@ -1,4 +1,5 @@
 using AddisEats.Api.Services;
+using AddisEats.Api.Configuration;
 var builder = WebApplication.CreateBuilder(args);
 
 // Register controllers
@@ -9,6 +10,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IClock, SystemClock>();
 builder.Services.AddScoped<IPaymentProvider, CbeBirrProvider>();
+builder.Services.Configure<DeliveryOptions>(
+    builder.Configuration.GetSection("Delivery"));
 
 var app = builder.Build();
 
