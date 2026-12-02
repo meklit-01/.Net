@@ -1,7 +1,7 @@
-
 using AddisEats.Api.Configuration;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
+using Microsoft.AspNetCore.Authorization;
 
 namespace AddisEats.Api.Controllers;
 
@@ -16,7 +16,7 @@ public class DeliveryController : ControllerBase
     {
         _deliveryOptions = options.Value;
     }
-
+    [Authorize]
     [HttpGet]
     public IActionResult GetDeliveryOptions()
     {

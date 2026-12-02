@@ -21,3 +21,8 @@ Observation:
 The error told me that the IClock service was not registered
 in the Dependency Injection container, so ASP.NET Core
 could not create HealthController.
+## Exercise 8 – Middleware Order
+
+Authentication must run before authorization because the
+application needs to identify the user before checking
+whether that user has permission to access a protected endpoint.
