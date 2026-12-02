@@ -8,6 +8,7 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IClock, SystemClock>();
+builder.Services.AddScoped<IPaymentProvider, CbeBirrProvider>();
 
 var app = builder.Build();
 
