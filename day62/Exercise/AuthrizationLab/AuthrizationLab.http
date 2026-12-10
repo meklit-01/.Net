@@ -1,6 +1,0 @@
-@AuthrizationLab_HostAddress = http://localhost:5049
-
-GET {{AuthrizationLab_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
